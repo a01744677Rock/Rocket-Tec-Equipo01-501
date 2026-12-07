@@ -2,9 +2,6 @@
    EQUIPO ROCKET · Aerospace Technology — main.js
    ========================================================= */
 
-// ▶ FECHA DEL LANZAMIENTO FINAL: miércoles 2 de diciembre de 2026, 7:00 a. m.
-//   Hora de Culiacán, Sinaloa (UTC-7). El "-07:00" hace que cuente igual desde cualquier lugar.
-const FECHA_LANZAMIENTO = "2026-12-02T07:00:00-07:00";
 
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -42,21 +39,6 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
   addEventListener("resize", () => { init(); if (reduced) frame(0); });
   init(); requestAnimationFrame(frame);
-})();
-
-/* ---------- Cuenta regresiva ---------- */
-(() => {
-  const target = new Date(FECHA_LANZAMIENTO).getTime();
-  const pad = (n) => String(n).padStart(2, "0");
-  function tick() {
-    let d = Math.max(0, target - Date.now());
-    const days = Math.floor(d / 864e5); d %= 864e5;
-    const hrs = Math.floor(d / 36e5); d %= 36e5;
-    const min = Math.floor(d / 6e4); d %= 6e4;
-    $("cd-d").textContent = pad(days); $("cd-h").textContent = pad(hrs);
-    $("cd-m").textContent = pad(min);  $("cd-s").textContent = pad(Math.floor(d / 1e3));
-  }
-  tick(); setInterval(tick, 1000);
 })();
 
 /* ---------- Menú móvil ---------- */
@@ -159,4 +141,4 @@ document.querySelectorAll(".card").forEach((c) => {
 })();
 
 /* ---------- Año en el pie ---------- */
-$("yy").textContent = String(new Date().getFullYear()).slice(-2);
+if ($("yy")) $("yy").textContent = String(new Date().getFullYear()).slice(-2);
